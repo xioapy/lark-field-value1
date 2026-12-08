@@ -1,0 +1,59 @@
+name: field-query
+services:
+  backend:
+    image: field-query-backend:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - snapshots:/snapshots
+    environment:
+      DESIGN_SNAPSHOT_DIR: /snapshots
+      DATABASE_URL: 'sqlite:///:memory:'
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks: [query]
+    logging: &logging
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+  frontend:
+    image: field-query-frontend:${RELEASE_TAG:-local}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3002/detail-catalog').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks: [query]
+    logging: *logging
+  proxy:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:?Set BIND_IP to the server LAN IPv4}:3002:3002"
+      - "${BIND_IP:?Set BIND_IP to the server LAN IPv4}:3003:3003"
+    environment:
+      LAN_CIDR: ${LAN_CIDR:?Set the allowed company LAN subnet}
+    volumes:
+      - ./deploy/design/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      backend: {condition: service_healthy}
+      frontend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:3002/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks: [query]
+    logging: *logging
+networks:
+  query:
+volumes:
+  snapshots:

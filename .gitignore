@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+test/.mineru-venv/
+test/.ppstructure-venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+*.tsbuildinfo
+.next/
+.next-test/
+.next-*/
+out/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data
+data/test-runtime/
+data/tasks/temp/visual-ocr/
+data/global_ai_review/
+data/field_history/
+images.tar
+data/design-runtime/
+data/design-sync/
+data/design-snapshots/
+backend/data/design-snapshots/
+data/tasks/*_product_detail_snapshot.json
+data/tasks/parameter-galleries/
+data/tasks/*/image/
+data/tasks/*/markdown/
+data/tasks/*/json/manifest.json
+data/tasks/*/json/*_mapping_review_v5.json
+data/tasks/*_mapping_review_v5.json
+data/tasks/**/mapping_review_v5_ai_recommendations.json
+data/tasks/**/*_mapping_review_v5_ai_recommendations.json
+data/test_reports/evidence_migration_*.json
+data/exports/*/*.jpg
+data/exports/*/*.jpeg
+data/exports/*/*.png
+data/exports/*/parameter-images.zip
+deploy/design/server.env
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# tests
+test/
+temp/
+.playwright-mcp/
+current-page.png

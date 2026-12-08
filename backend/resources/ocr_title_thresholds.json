@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sample_image_count": 21,
+  "level_1": {
+    "explicit_titles": ["产品规格信息", "技术参数", "接口参数", "接口说明"],
+    "center_offset_ratio_max": 0.03,
+    "height_ratio_min": 1.7
+  },
+  "level_2": {
+    "left_margin_ratio_max": 0.08,
+    "blue_ratio_min": 0.75
+  }
+}
